@@ -455,7 +455,7 @@
                 [stepContentParams]="getTextByStepName('search-tf-list')"
                 style="overflow: auto; padding: 0; margin-top: -10px"
             >
-                <mat-chip-set #chipListTf aria-label="Transcription factor selection">
+                <mat-chip-grid #chipListTf aria-label="Transcription factor selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('tfList').value"
                         selectable
@@ -478,7 +478,7 @@
                         [matChipInputFor]="$any(chipListTf)"
                         (matChipInputTokenEnd)="_addChip($event, 'tf')"
                     >
-                </mat-chip-set>
+                </mat-chip-grid>
                 <mat-autocomplete #autoTf="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).tf"
                                   (optionSelected)="_selectOption($event, 'tf')"
@@ -519,7 +519,7 @@
                 [stepContentParams]="getTextByStepName('search-cl-list')"
                 stepPosition="bottom"
             >
-                <mat-chip-set #chipListCl aria-label="Cell type selection">
+                <mat-chip-grid #chipListCl aria-label="Cell type selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('clList').value"
                         selectable
@@ -542,7 +542,7 @@
                         [matChipInputFor]="$any(chipListCl)"
                         (matChipInputTokenEnd)="_addChip($event, 'cl')"
                     >
-                </mat-chip-set>
+                </mat-chip-grid>
                 <mat-autocomplete #autoCl="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).cl"
                                   (optionSelected)="_selectOption($event, 'cl')"
