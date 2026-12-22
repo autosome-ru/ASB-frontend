@@ -46,7 +46,7 @@ export class AsbStatisticsComponent<T> implements OnInit, OnDestroy {
     actionFilter: (row: T) => boolean;
 
     @Input()
-    public actionTemplate: TemplateRef<{value: T}>;
+    public actionTemplate: TemplateRef<{row: T}>;
 
     @Input()
     public readonly getSnpName: (row: T) => string;

@@ -475,7 +475,7 @@
                         aria-label="search"
                         formControlName="searchTf"
                         [matAutocomplete]="autoTf"
-                        [matChipInputFor]="chipListTf"
+                        [matChipInputFor]="$any(chipListTf)"
                         (matChipInputTokenEnd)="_addChip($event, 'tf')"
                     >
                 </mat-chip-set>
@@ -539,7 +539,7 @@
                         onlyUTF8
                         formControlName="searchCl"
                         [matAutocomplete]="autoCl"
-                        [matChipInputFor]="chipListCl"
+                        [matChipInputFor]="$any(chipListCl)"
                         (matChipInputTokenEnd)="_addChip($event, 'cl')"
                     >
                 </mat-chip-set>
