@@ -13,7 +13,7 @@ export class OnlyLatinDirective {
     public strRegExp = /[^\x00-\x7F]+/g;
 
     @HostListener('input', ['$event'])
-    public inputChange(evt: KeyboardEvent): void {
+    public inputChange(evt: Event): void {
         const input = evt.target as HTMLInputElement;
         const match = input.value.match(this.strRegExp)
         if (match && match[0]) {

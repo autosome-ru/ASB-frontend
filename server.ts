@@ -3,7 +3,9 @@ import 'zone.js/node';
 
 import { APP_BASE_HREF } from '@angular/common';
 import { CommonEngine } from '@angular/ssr/node';
-import * as express from 'express';
+// TS6 (module es2020/bundler): namespace-импорт export=-модуля больше не
+// вызываемый (TS2349) — используем default-импорт (эквивалент на рантайме).
+import express from 'express';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppServerModule } from './src/main.server';

@@ -103,7 +103,7 @@
         *ngIf="actionFilter && actionFilter(row)"
         matTooltip="Go to motif analysis"
         mat-icon-button
-        (click)="actionClicked.emit(row); $event.stopPropagation() && $event.preventDefault()"
+        (click)="actionClicked.emit(row); $event.stopPropagation(); $event.preventDefault()"
     >
         <mat-icon svgIcon="stats"></mat-icon>
     </button>

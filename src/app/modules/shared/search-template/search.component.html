@@ -476,7 +476,7 @@
                         onlyUTF8
                         formControlName="searchDnase"
                         [matAutocomplete]="autoDnase"
-                        [matChipInputFor]="chipListDnase"
+                        [matChipInputFor]="$any(chipListDnase)"
                         (matChipInputTokenEnd)="_addChip($event, 'dnase')"
                     >
                 </mat-chip-set>
@@ -539,7 +539,7 @@
                         aria-label="search"
                         formControlName="searchAtac"
                         [matAutocomplete]="autoAtac"
-                        [matChipInputFor]="atacList"
+                        [matChipInputFor]="$any(atacList)"
                         (matChipInputTokenEnd)="_addChip($event, 'atac')"
                     >
                 </mat-chip-list>
@@ -603,7 +603,7 @@
                         onlyUTF8
                         formControlName="searchFaire"
                         [matAutocomplete]="autoFaire"
-                        [matChipInputFor]="chipListFaire"
+                        [matChipInputFor]="$any(chipListFaire)"
                         (matChipInputTokenEnd)="_addChip($event, 'faire')"
                     >
                 </mat-chip-list>

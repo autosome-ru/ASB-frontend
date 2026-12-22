@@ -91,7 +91,7 @@ export class AsbTableComponent<T> implements AfterViewInit, OnChanges, OnInit {
     public pageSize: number;
 
     @Input()
-    public actionTemplate: TemplateRef<{value: T}>;
+    public actionTemplate: TemplateRef<{row: T}>;
 
     @Input()
     public expandCellContentTemplate: TemplateRef<{row: T}>;
