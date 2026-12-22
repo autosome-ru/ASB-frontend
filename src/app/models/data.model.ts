@@ -166,7 +166,9 @@ export interface ExpSnpModel {
     clName: string;
 }
 
-export type AggType = "atac" | "faire" | "dnase";
+// "tf"/"cl" added for the ananastra feature (tf/cl tables): the code already passed
+// these values at runtime but the type did not cover them - ananas build failed with TS2367/TS2322/TS2345.
+export type AggType = "atac" | "faire" | "dnase" | "tf" | "cl";
 
 export type DownloadTableType = AggType | 'all' | 'not_found' | 'target_genes';
 export interface TotalInfoBackendModel {
