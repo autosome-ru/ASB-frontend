@@ -21,7 +21,7 @@ import {AppState} from "../../store/reducer/adastra";
 })
 export class DeprecatedComponent implements OnInit {
     @HostBinding("class.asb-deprecated")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     public release$: Observable<ReleaseModel>;
 
     constructor(private store: Store<AppState>) {}

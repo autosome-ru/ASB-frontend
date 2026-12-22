@@ -47,7 +47,7 @@ export class SearchPageComponent implements OnInit, OnDestroy {
     public searchComponent: SearchComponent;
 
     @HostBinding("class.search-pages")
-    private readonly cssClass = true;
+    readonly cssClass = true;
 
     private subscriptions = new Subscription();
 

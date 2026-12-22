@@ -12,7 +12,7 @@ export class DragDropDirective {
   private backgroundChange = new EventEmitter<boolean>()
 
   @HostBinding('style.opacity')
-  private opacity = '1';
+  opacity = '1';
   @HostListener('dragover', ['$event'])
   onDragOver(evt): void {
     evt.preventDefault();

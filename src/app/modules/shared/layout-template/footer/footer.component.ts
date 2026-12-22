@@ -16,7 +16,7 @@ import {Store} from "@ngrx/store";
 })
 export class AsbFooterComponent implements OnInit {
     @HostBinding("class.asb-footer")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     public release$: Observable<ReleaseModel>;
     constructor(private store: Store<AppState>) { }
 

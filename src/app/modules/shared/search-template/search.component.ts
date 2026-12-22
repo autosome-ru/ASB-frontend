@@ -53,7 +53,7 @@ import {ReleasesService} from "../../../services/releases.service";
 })
 export class SearchComponent implements OnInit, OnDestroy {
     @HostBinding("class.asb-search")
-    private readonly cssClass = true;
+    readonly cssClass = true;
 
     @ViewChild("dnaseInput") dnaseInput: ElementRef<HTMLInputElement>;
     @ViewChild("autoDnase") autocompleteDnase: MatAutocomplete;

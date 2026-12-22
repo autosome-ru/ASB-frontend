@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, HostBinding, Input, OnInit, ViewEncapsulation} from "@angular/core";
+import {ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation} from "@angular/core";
 import {SnpInfoModel, SnpSearchModel} from "src/app/models/data.model";
 import {baseToColors} from "../../../../../helpers/helper/colors.helper";
 import {getTextByStepNameAdastra} from "../../../../../helpers/text-helpers/tour.adastra.helper";
@@ -12,9 +12,6 @@ import {getTextByStepNameAdastra} from "../../../../../helpers/text-helpers/tour
     standalone: false
 })
 export class AsbSnpHeaderComponent implements OnInit {
-    @HostBinding('snp-header')
-    private readonly cssClass = true;
-
     @Input()
     public data: SnpSearchModel | SnpInfoModel;
 

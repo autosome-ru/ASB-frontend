@@ -25,7 +25,7 @@ import {UntypedFormBuilder, UntypedFormControl} from "@angular/forms";
 
 export class AsbTableComponent<T> implements AfterViewInit, OnChanges, OnInit {
     @HostBinding("class.asb-table")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     @ViewChild("table", {static: true, read: ElementRef}) tableRef: ElementRef<HTMLTableElement>;
     @ViewChild(MatPaginator, {static: false}) paginator: MatPaginator;
     @ViewChild("sort", {static: false}) sort: MatSort;

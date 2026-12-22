@@ -34,7 +34,7 @@ import {ReleasesService} from "../../../services/releases.service";
 })
 export class HomePageComponent implements OnInit, OnDestroy {
     @HostBinding("class.asb-home")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     @ViewChild("svgContainer", {static: true})
     public svgContainer: ElementRef<HTMLObjectElement>;
 

@@ -30,7 +30,7 @@ import {fdrOptions, esOptions} from "../../../../helpers/constants/constants";
 })
 export class AsbSnpCardComponent implements OnInit, OnDestroy {
     @HostBinding("class.snp-card")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     @Input()
     public snpData: SnpSearchModel | SnpInfoModel;
     @Input()

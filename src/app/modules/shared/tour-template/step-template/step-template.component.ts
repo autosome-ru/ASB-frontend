@@ -19,7 +19,7 @@ export class StepTemplateComponent {
     public template: TemplateRef<any>;
 
     @HostBinding("class.asb-popover")
-    private cssClass = true;
+    cssClass = true;
 
     @Input()
     public text: string;

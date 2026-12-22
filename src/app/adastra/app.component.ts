@@ -32,7 +32,7 @@ import {ReleaseModel} from "../models/releases.model";
 })
 export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     @HostBinding("class.asb-app")
-    private cssClass = true;
+    cssClass = true;
     @ViewChild('cookiesDialogTemplate')
     private cookiesDialogTemplate: TemplateRef<MatDialog>;
     private readonly isBrowser: boolean;

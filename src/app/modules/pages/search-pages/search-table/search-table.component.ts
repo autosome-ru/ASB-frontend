@@ -52,7 +52,7 @@ export class SearchPageTableComponent implements OnInit {
     public manyCellTypesViewTemplate: TemplateRef<{value: ClSnpCutModel[]}>;
 
     @HostBinding("class.search-pages")
-    private readonly cssClass = true;
+    readonly cssClass = true;
 
     @Input()
     readonly searchResults$: Observable<SearchResultsModel>;
