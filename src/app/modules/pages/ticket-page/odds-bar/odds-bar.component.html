@@ -3,11 +3,10 @@
     <div style="display: block; width: 100%; height: 100%">
         <canvas
                 [height]="57 + 60 * chartLabels?.length"
-                mdbChart
-                chartType="horizontalBar"
+                baseChart
+                [type]="'bar'"
                 [labels]="chartLabels"
                 [datasets]="chartDatasets"
-                [colors]="chartColors"
                 [legend]="false"
                 [options]="chartOptions"
         >

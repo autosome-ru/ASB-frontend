@@ -5,7 +5,7 @@ import { TicketPageRoutingModule } from './ticket-page-routing.module';
 import { TicketPageComponent } from './ticket-page.component';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { TicketStatsComponent } from './ticket-stats/ticket-stats.component';
-import {ChartsModule} from 'angular-bootstrap-md';
+import {NgChartsModule} from 'ng2-charts';
 import { TicketTablePreviewComponent } from './ticket-table-preview/ticket-table-preview.component';
 import {AsbTablesModule} from '../../shared/table-template/table.module';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
@@ -50,7 +50,7 @@ import {ArticleCiteModule} from "../../shared/article-cite/article-cite.module";
         MatExpansionModule,
         TicketPageRoutingModule,
         MatProgressSpinnerModule,
-        ChartsModule,
+        NgChartsModule,
         MatSnackBarModule,
         AsbTablesModule,
         MatMenuModule,
@@ -72,7 +72,7 @@ import {ArticleCiteModule} from "../../shared/article-cite/article-cite.module";
         AsbTourModule,
         JoyrideModule,
         InnerTableModule,
-        ChartsModule,
+        NgChartsModule,
         MatListModule,
         MatCheckboxModule,
         ArticleCiteModule

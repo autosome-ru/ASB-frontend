@@ -53,7 +53,10 @@ export class TicketStatsComponent implements OnInit {
                             value.metaInfo.undefinedCount,
                             value.metaInfo.notFound
                         ],
-                    label: 'All ASV'
+                    label: 'All ASV',
+                    backgroundColor: ['#06cd99', '#f8c80b', '#808080', '#B8B8B8'],
+                    hoverBackgroundColor: ['#06dca3', '#f9ce24', '#868686', '#BEBEBE'],
+                    borderWidth: 2,
                 }
             ];
         }

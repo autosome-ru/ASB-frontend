@@ -4,6 +4,7 @@ export interface ChartDataModel {
     labels: string[];
     obsColors: string[];
     expColors: string[];
-    pointLabels: string[];
-    FDRs: string;
+    /** По точке данных: [строка Observed, строка Expected] (см. getChartData в apply-functions.helper.ts). */
+    pointLabels: string[][];
+    FDRs: string[];
 }
