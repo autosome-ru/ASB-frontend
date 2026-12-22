@@ -43,16 +43,20 @@ export class SearchService {
     public getSearchResult(filter: SearchQueryModel, params: AsbServerSideModel):
         Observable<SearchResultsBackendModel> {
         if (!filter) {
-            if (!filter.isAdvanced &&
-                (
-                    (filter.searchBy == "id" && !filter.rsId) ||
-                    (filter.searchBy == "pos" && !filter.chromPos.chr) ||
-                    (filter.searchBy == "geneId" && !filter.geneId) ||
-                    (filter.searchBy == "geneName" && !filter.geneName)
-                )
-            ) {
-                return of({results: [], total: null});
-            }
+            return of({results: [], total: null});
+        }
+        // An empty simple search must not be sent to the server: the previous check
+        // was inverted (!filter instead of filter), so it never ran, and an empty
+        // request led to a 404 and results being cleared via the error path.
+        if (!filter.isAdvanced &&
+            (
+                (filter.searchBy == "id" && !filter.rsId) ||
+                (filter.searchBy == "pos" && !filter.chromPos.chr) ||
+                (filter.searchBy == "geneId" && !filter.geneId) ||
+                (filter.searchBy == "geneName" && !filter.geneName)
+            )
+        ) {
+            return of({results: [], total: null});
         }
         const serverParams = {
             fdr: filter.fdr,
