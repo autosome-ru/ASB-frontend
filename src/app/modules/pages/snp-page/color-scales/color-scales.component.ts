@@ -6,7 +6,8 @@ import {baseToColors} from "../../../../helpers/helper/colors.helper";
     templateUrl: "./color-scales.component.html",
     styleUrls: ["./color-scales.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class ColorScalesComponent implements OnInit {
 

@@ -7,7 +7,8 @@ import {ChartOptions} from "chart.js";
     templateUrl: './odds-bar.component.html',
     styleUrls: ['./odds-bar.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class OddsBarComponent implements OnInit {
 

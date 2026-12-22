@@ -17,7 +17,8 @@ import {AsbConfirmDialogComponent} from "../popover-template/confirm-dialog/conf
     templateUrl: "./tour-template.component.html",
     styleUrls: ["./tour-template.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbTourComponent implements OnDestroy {
 

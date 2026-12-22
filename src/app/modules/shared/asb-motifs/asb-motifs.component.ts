@@ -25,7 +25,8 @@ import {ReleaseModel} from "../../../models/releases.model";
     selector: "asb-motifs",
     templateUrl: "./asb-motifs.component.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbMotifsComponent implements OnInit, OnDestroy, AfterViewInit {
 

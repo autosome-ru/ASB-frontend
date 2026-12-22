@@ -92,7 +92,8 @@ export function validateGroup(form: UntypedFormGroup) {
     host: {
         "[class.example-floating]": "shouldLabelFloat",
         "[id]": "id",
-    }
+    },
+    standalone: false
 })
 export class AsbChrPosInputComponent implements OnInit,
     OnDestroy, ControlValueAccessor, MatFormFieldControl<ChromPos> {

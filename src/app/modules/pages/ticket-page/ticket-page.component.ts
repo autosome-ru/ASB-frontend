@@ -43,7 +43,8 @@ import {SortDirection} from "@angular/material/sort";
     templateUrl: './ticket-page.component.html',
     styleUrls: ['./ticket-page.component.less', '../snp-annotation-main/snp-annotation-main.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class TicketPageComponent implements OnInit, OnDestroy {
     @ViewChild('tabGroup')

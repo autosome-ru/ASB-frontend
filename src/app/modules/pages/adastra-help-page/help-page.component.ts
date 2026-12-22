@@ -22,7 +22,8 @@ import {ReleaseModel} from "../../../models/releases.model";
     templateUrl: "./help-page.component.html",
     styleUrls: ["./help-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class HelpPageComponent implements OnInit, AfterViewInit {
     private readonly isBrowser: boolean;

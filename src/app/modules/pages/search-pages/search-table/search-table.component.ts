@@ -29,7 +29,8 @@ import * as fromSelectors from "src/app/store/selector/adastra";
     templateUrl: "./search-table.component.html",
     styleUrls: ["../search-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class SearchPageTableComponent implements OnInit {
     @ViewChild("tableView", {static: true})

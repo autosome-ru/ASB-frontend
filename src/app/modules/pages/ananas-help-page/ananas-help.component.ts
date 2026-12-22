@@ -23,7 +23,8 @@ type helpImages = 'enrichment' | 'summary' | 'table' | 'chromosomes' | 'concorda
     templateUrl: './ananas-help.component.html',
     styleUrls: ['./ananas-help.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class AnanasHelpComponent implements OnInit, AfterViewInit, OnDestroy {
     @ViewChild('glossary')

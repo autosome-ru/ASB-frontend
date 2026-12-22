@@ -19,7 +19,8 @@ import {getTextByStepNameAnanas} from "../../../../helpers/text-helpers/tour.ana
     templateUrl: './ticket-table-tmp.component.html',
     styleUrls: ['./ticket-table-tmp.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class TicketTableTmpComponent implements OnInit {
     @ViewChild('fdrViewTemplate', {static: true})

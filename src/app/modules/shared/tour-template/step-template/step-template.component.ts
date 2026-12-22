@@ -10,7 +10,8 @@ import {
 @Component({
     selector: "asb-step-template",
     templateUrl: "./step-template.component.html",
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class StepTemplateComponent {
 

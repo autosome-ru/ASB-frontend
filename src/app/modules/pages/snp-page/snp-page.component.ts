@@ -36,7 +36,8 @@ import {map, tap} from "rxjs/operators";
     templateUrl: "./snp-page.component.html",
     styleUrls: ["./snp-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class SnpPageComponent implements OnInit, OnDestroy {
     // @ViewChild("atacStatistics", {static: true})

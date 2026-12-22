@@ -8,7 +8,8 @@ import {ReleasesService} from "../../services/releases.service";
     selector: "asb-removed",
     template: `<asb-deprecated></asb-deprecated>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class RemovedComponent implements OnInit {
     public release: ReleaseModel;

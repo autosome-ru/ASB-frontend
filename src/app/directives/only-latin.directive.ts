@@ -3,7 +3,8 @@ import { NgControl } from "@angular/forms";
 import {ToastrService} from "ngx-toastr";
 
 @Directive({
-    selector: 'input,textarea[onlyUTF8]'
+    selector: 'input,textarea[onlyUTF8]',
+    standalone: false
 })
 export class OnlyLatinDirective {
     constructor(private control: NgControl,

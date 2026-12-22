@@ -16,7 +16,8 @@ import {SeoModel} from "../../../models/seo.model";
     templateUrl: './snp-annotation-main.component.html',
     styleUrls: ['./snp-annotation-main.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SnpAnnotationMainComponent implements OnInit, OnDestroy {
     @ViewChild('logo')

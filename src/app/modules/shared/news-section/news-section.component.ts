@@ -5,7 +5,8 @@ import {ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit, Vie
     templateUrl: './news-section.component.html',
     styleUrls: ['./news-section.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class NewsSectionComponent implements OnInit, OnDestroy {
     public showFireworks: boolean = false;

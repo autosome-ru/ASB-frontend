@@ -27,9 +27,10 @@ import {ReleasesService} from "../../../services/releases.service";
     // tslint:disable-next-line:component-selector
     selector: "home-page",
     templateUrl: "./home-page.component.html",
-    styleUrls: [ "./home-page.component.less" ],
+    styleUrls: ["./home-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class HomePageComponent implements OnInit, OnDestroy {
     @HostBinding("class.asb-home")

@@ -25,7 +25,8 @@ import {fdrOptions, esOptions} from "../../../../helpers/constants/constants";
     templateUrl: "./snp-card.component.html",
     styleUrls: ["./snp-card.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbSnpCardComponent implements OnInit, OnDestroy {
     @HostBinding("class.snp-card")

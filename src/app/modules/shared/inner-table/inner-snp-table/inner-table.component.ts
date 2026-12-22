@@ -17,7 +17,8 @@ import {checkIfNumberOrFrac, getPaginatorOptions} from "../../../../helpers/help
     templateUrl: "./inner-table.component.html",
     styleUrls: ["./inner-table.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class InnerTableComponent implements OnInit {
     @ViewChild("alignTemplate", {static: true})

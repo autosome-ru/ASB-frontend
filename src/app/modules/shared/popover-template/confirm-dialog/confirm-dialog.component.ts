@@ -11,7 +11,8 @@ import {MAT_DIALOG_DATA as MAT_DIALOG_DATA, MatDialogRef} from "@angular/materia
     templateUrl: "./confirm-dialog.component.html",
     // styleUrls: ["../popover.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbConfirmDialogComponent implements OnInit {
     public title: string;

@@ -14,11 +14,12 @@ import {BackgroundSelect} from "../../../../models/annotation.model";
 import {convertBackgroundChoicesHelper} from "../../../../helpers/text-helpers/convert-background-choices.helper";
 
 @Component({
-  selector: 'astra-upload-file-component',
-  templateUrl: './upload-file.component.html',
-  styleUrls: ['./upload-file.component.less'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'astra-upload-file-component',
+    templateUrl: './upload-file.component.html',
+    styleUrls: ['./upload-file.component.less'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class UploadFileComponent implements OnInit, OnDestroy {
 

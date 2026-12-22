@@ -48,7 +48,8 @@ import {ReleasesService} from "../../../services/releases.service";
     templateUrl: "./search.component.html",
     styleUrls: ["./search.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class SearchComponent implements OnInit, OnDestroy {
     @HostBinding("class.asb-search")
