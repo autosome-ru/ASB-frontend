@@ -291,7 +291,13 @@ export class SearchComponent implements OnInit, OnDestroy {
                     this.searchParams = s;
                     this.searchForm.patchValue(this._convertParamsToForm(s));
                     if (!this._isSearchDisabled()) {
-                        this.searchPressed.emit(this.searchForm.value);
+                        // Set isAdvanced explicitly from the page mode: the search must go
+                        // to the endpoint of the current page (simple/advanced), not to the
+                        // endpoint matching a corrupted form-control value.
+                        this.searchPressed.emit({
+                            ...this.searchForm.value,
+                            isAdvanced: this.isAdvanced
+                        } as SearchQueryModel);
 
                     }
                 }
@@ -481,8 +487,14 @@ export class SearchComponent implements OnInit, OnDestroy {
     }
 
     _convertFormToParams(isAdvanced: boolean): Partial<SearchParamsModel> {
-        this.searchForm.patchValue({isAdvanced});
-        return convertFormToParams(this.searchForm.value, this.isAdvanced, this.searchData, this.selectedGene);
+        // IMPORTANT: this method is called from a template binding ([queryParams] on
+        // the mode-switch link) on EVERY change detection cycle, so it must not mutate
+        // the form. The former patchValue({isAdvanced}) overwrote the control with the
+        // value opposite to the page mode, which made subsequent searches hit the wrong
+        // endpoint (e.g. an empty /search/snps/rs/ -> 404).
+        return convertFormToParams(
+            {...this.searchForm.value, isAdvanced} as SearchQueryModel,
+            this.isAdvanced, this.searchData, this.selectedGene);
     }
 
     _convertParamsToForm(searchParams: Partial<SearchParamsModel>): Partial<SearchQueryModel> {
