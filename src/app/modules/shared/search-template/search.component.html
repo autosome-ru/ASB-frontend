@@ -457,7 +457,7 @@
                 [stepContentParams]="getTextByStepName('search-dnase-list')"
                 stepPosition="bottom"
             >
-                <mat-chip-set #chipListDnase aria-label="Cell type selection">
+                <mat-chip-grid #chipListDnase aria-label="Cell type selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('dnaseList').value"
                         selectable
@@ -480,7 +480,7 @@
                         [matChipInputFor]="$any(chipListDnase)"
                         (matChipInputTokenEnd)="_addChip($event, 'dnase')"
                     >
-                </mat-chip-set>
+                </mat-chip-grid>
                 <mat-autocomplete #autoDnase="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).dnase"
                                   (optionSelected)="_selectOption($event, 'dnase')"
@@ -520,7 +520,7 @@
                 style="overflow: auto; padding: 0; margin: 0 0"
                 [stepContentParams]="getTextByStepName('search-tf-list')"
             >
-                <mat-chip-set #atacList aria-label="ATAC selection">
+                <mat-chip-grid #atacList aria-label="ATAC selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('atacList').value"
                         selectable
@@ -543,7 +543,7 @@
                         [matChipInputFor]="$any(atacList)"
                         (matChipInputTokenEnd)="_addChip($event, 'atac')"
                     >
-                </mat-chip-set>
+                </mat-chip-grid>
                 <mat-autocomplete #autoAtac="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).atac"
                                   (optionSelected)="_selectOption($event, 'atac')"
@@ -584,7 +584,7 @@
                 [stepContentParams]="getTextByStepName('search-faire-list')"
                 stepPosition="bottom"
             >
-                <mat-chip-set #chipListFaire aria-label="Cell type selection">
+                <mat-chip-grid #chipListFaire aria-label="Cell type selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('faireList').value"
                         selectable
@@ -607,7 +607,7 @@
                         [matChipInputFor]="$any(chipListFaire)"
                         (matChipInputTokenEnd)="_addChip($event, 'faire')"
                     >
-                </mat-chip-set>
+                </mat-chip-grid>
                 <mat-autocomplete #autoFaire="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).faire"
                                   (optionSelected)="_selectOption($event, 'faire')"
