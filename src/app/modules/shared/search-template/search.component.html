@@ -455,7 +455,7 @@
                 [stepContentParams]="getTextByStepName('search-tf-list')"
                 style="overflow: auto; padding: 0; margin-top: -10px"
             >
-                <mat-chip-list #chipListTf aria-label="Transcription factor selection">
+                <mat-chip-set #chipListTf aria-label="Transcription factor selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('tfList').value"
                         selectable
@@ -478,7 +478,7 @@
                         [matChipInputFor]="chipListTf"
                         (matChipInputTokenEnd)="_addChip($event, 'tf')"
                     >
-                </mat-chip-list>
+                </mat-chip-set>
                 <mat-autocomplete #autoTf="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).tf"
                                   (optionSelected)="_selectOption($event, 'tf')"
@@ -488,10 +488,10 @@
                             <span>{{option.name + " | "}}</span>
                             <small>&nbsp;Total ASBs:
                                 <span *ngIf="(currentRelease$ | async).majorVersion == 3">
-                                    {{option.aggregatedSnpCount010}}&nbsp;@10% FDR, {{option.aggregatedSnpCount}}&nbsp;@25% FDR
+                                    {{option.aggregatedSnpCount010}}&nbsp;&#64;10% FDR, {{option.aggregatedSnpCount}}&nbsp;&#64;25% FDR
                                 </span>
                                 <span *ngIf="(currentRelease$ | async).majorVersion >= 4">
-                                    {{option.aggregatedSnpCount005}}&nbsp;@5% FDR, {{option.aggregatedSnpCount}}&nbsp;@25% FDR
+                                    {{option.aggregatedSnpCount005}}&nbsp;&#64;5% FDR, {{option.aggregatedSnpCount}}&nbsp;&#64;25% FDR
                                 </span>
                                 <span *ngIf="(currentRelease$ | async).majorVersion < 3">
                                     {{option.aggregatedSnpCount}}
@@ -519,7 +519,7 @@
                 [stepContentParams]="getTextByStepName('search-cl-list')"
                 stepPosition="bottom"
             >
-                <mat-chip-list #chipListCl aria-label="Cell type selection">
+                <mat-chip-set #chipListCl aria-label="Cell type selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('clList').value"
                         selectable
@@ -542,7 +542,7 @@
                         [matChipInputFor]="chipListCl"
                         (matChipInputTokenEnd)="_addChip($event, 'cl')"
                     >
-                </mat-chip-list>
+                </mat-chip-set>
                 <mat-autocomplete #autoCl="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).cl"
                                   (optionSelected)="_selectOption($event, 'cl')"
@@ -552,10 +552,10 @@
                             <span>{{option.name + " | "}}</span>
                             <small>&nbsp;Total ASBs:
                                 <span *ngIf="(currentRelease$ | async).majorVersion == 3">
-                                        {{option.aggregatedSnpCount010}}&nbsp;@10% FDR, {{option.aggregatedSnpCount}}&nbsp;@25% FDR
+                                        {{option.aggregatedSnpCount010}}&nbsp;&#64;10% FDR, {{option.aggregatedSnpCount}}&nbsp;&#64;25% FDR
                                     </span>
                                 <span *ngIf="(currentRelease$ | async).majorVersion >= 4">
-                                        {{option.aggregatedSnpCount005}}&nbsp;@5% FDR, {{option.aggregatedSnpCount}}&nbsp;@25% FDR
+                                        {{option.aggregatedSnpCount005}}&nbsp;&#64;5% FDR, {{option.aggregatedSnpCount}}&nbsp;&#64;25% FDR
                                     </span>
                                 <span *ngIf="(currentRelease$ | async).majorVersion < 3">
                                         {{option.aggregatedSnpCount}}

@@ -1,5 +1,5 @@
 import {first, map} from "rxjs/operators";
-import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
+import {MatDialog} from "@angular/material/dialog";
 import {Location} from "@angular/common";
 import { ActivatedRouteSnapshot, Router } from "@angular/router";
 import {Observable} from "rxjs";

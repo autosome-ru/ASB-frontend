@@ -165,7 +165,7 @@
             [stepContentParams]="getTextByStepName('filter')"
         >
             <span>Filter:</span>
-            <mat-chip-list>
+            <mat-chip-set>
                 <mat-chip
                     *ngIf="selectedName"
                     removable
@@ -185,7 +185,7 @@
                 >
                     No filter
                 </mat-chip>
-            </mat-chip-list>
+            </mat-chip-set>
             <mat-menu #selectMenu>
                 <div
                     *ngFor="let value of getChartData(ticketStatistics.metaInfo)"

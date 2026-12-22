@@ -21,7 +21,7 @@ import {SwUpdate, VersionReadyEvent} from "@angular/service-worker";
 import {ToastrService} from "ngx-toastr";
 import {CheckForUpdateService} from "../services/update.service";
 import {updateCheckInterval} from "../helpers/constants/constants";
-import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
+import {MatDialog} from "@angular/material/dialog";
 import {Overlay} from "@angular/cdk/overlay";
 import {recentRelease} from "../helpers/constants/releases";
 import {ReleaseModel} from "../models/releases.model";
