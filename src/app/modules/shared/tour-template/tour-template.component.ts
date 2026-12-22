@@ -8,7 +8,6 @@ import {
 import {JoyrideService} from "ngx-joyride";
 import {ReleaseModel} from "src/app/models/releases.model";
 import {Observable, Subscription} from "rxjs";
-import {JoyrideOptions} from "ngx-joyride/lib/models/joyride-options.class";
 import {MatDialog} from "@angular/material/dialog";
 import {AsbConfirmDialogComponent} from "../popover-template/confirm-dialog/confirm-dialog.component";
 
@@ -23,7 +22,7 @@ import {AsbConfirmDialogComponent} from "../popover-template/confirm-dialog/conf
 export class AsbTourComponent implements OnDestroy {
 
     @HostBinding("class.asb-popover")
-    private cssClass = true;
+    cssClass = true;
     private subscriptions = new Subscription();
 
     @Input()
@@ -65,7 +64,7 @@ export class AsbTourComponent implements OnDestroy {
 
 
     startTour() {
-        const tourOptions: JoyrideOptions = {
+        const tourOptions = {
             steps: this.steps,
             waitingTime: 40,
             stepDefaultPosition: "top",

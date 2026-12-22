@@ -26,7 +26,7 @@ import {getTextByStepNameAdastra} from "../../../../helpers/text-helpers/tour.ad
 })
 export class AsbHeaderComponent implements OnInit {
     @HostBinding("class.asb-header")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     public navigationBarOpened = false;
     public searchQuery: Observable<SearchQueryModel>;
     public currentRelease$: Observable<ReleaseModel>;

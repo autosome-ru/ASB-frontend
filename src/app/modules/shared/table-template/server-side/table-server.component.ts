@@ -26,7 +26,7 @@ import {MatDialog} from "@angular/material/dialog";
 
 export class AsbServerTableComponent<T> implements OnChanges, OnDestroy {
     @HostBinding("class.asb-table")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     @ViewChild("table", {static: true, read: ElementRef}) tableRef: ElementRef<HTMLTableElement>;
     @ViewChild(MatPaginator, {static: false}) paginator: MatPaginator;
     @ViewChild("sort1", {static: false}) sort: MatSort;

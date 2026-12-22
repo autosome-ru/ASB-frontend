@@ -21,7 +21,7 @@ import {AppState} from "../../store/reducer/adastra";
 })
 export class FutureComponent implements OnInit {
     @HostBinding("class.asb-future")
-    private readonly cssClass = true;
+    readonly cssClass = true;
     public release$: Observable<ReleaseModel>;
 
     constructor(private store: Store<AppState>) {}
