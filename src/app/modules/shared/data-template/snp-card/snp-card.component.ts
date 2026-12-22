@@ -16,7 +16,7 @@ import {Observable, Subscription} from "rxjs";
 import {AppState} from "../../../../store/reducer/adastra";
 import {getTextByStepNameAdastra} from "../../../../helpers/text-helpers/tour.adastra.helper";
 import {UrlService} from "../../../../services/url.service";
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormGroup} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {fdrOptions, esOptions} from "../../../../helpers/constants/constants";
 
@@ -55,12 +55,12 @@ export class AsbSnpCardComponent implements OnInit, OnDestroy {
     private subscription = new Subscription();
     public release$: Observable<ReleaseModel>;
     public url: string;
-    public thresholdsGroup: FormGroup;
+    public thresholdsGroup: UntypedFormGroup;
     public fdrOptions: string[] = fdrOptions;
     public esOptions: string[] = esOptions;
 
     constructor(private store: Store<AppState>,
-                private formBuilder: FormBuilder,
+                private formBuilder: UntypedFormBuilder,
                 private router: Router,
                 private route: ActivatedRoute,
                 private urlService: UrlService) { }

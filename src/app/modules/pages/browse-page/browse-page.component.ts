@@ -28,7 +28,7 @@ import {initialServerParams} from "src/app/helpers/constants/constants";
 import {getPaginatorOptions} from "src/app/helpers/helper/check-functions.helper";
 import {debounceTime, map} from "rxjs/operators";
 import {ReleasesService} from "../../../services/releases.service";
-import {FormBuilder, FormControl} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormControl} from "@angular/forms";
 import {recentRelease} from "../../../helpers/constants/releases";
 
 
@@ -97,7 +97,7 @@ export class BrowsePageComponent implements OnInit, OnDestroy {
     public tableFaireData$: Observable<ClInfoModel[]>;
     public tableDnaseData$: Observable<ClInfoModel[]>;
 
-    public searchForm: FormControl;
+    public searchForm: UntypedFormControl;
     public isAnanas: boolean;
     private subscriptions: Subscription = new Subscription();
 
@@ -109,7 +109,7 @@ export class BrowsePageComponent implements OnInit, OnDestroy {
     constructor(
         private router: Router,
         private store: Store<AppState>,
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private route: ActivatedRoute,
         private releaseService: ReleasesService,
         private seoService: SeoService) {}

@@ -9,7 +9,7 @@ import {
 } from "@angular/core";
 
 import {AsbTableColumnModel, AsbTableDisplayedColumns} from "src/app/models/table.model";
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormGroup} from "@angular/forms";
 import {MatSelectChange} from "@angular/material/select";
 import {getPaginatorOptions} from "../../../../helpers/helper/check-functions.helper";
 import {AsbTableComponent} from "../../../shared/table-template/mat-table/table.component";
@@ -62,7 +62,7 @@ export class AsbStatisticsComponent<T> implements OnInit, OnDestroy {
     actionClicked = new EventEmitter<T>();
 
     public tableDisplayedColumns: AsbTableDisplayedColumns<T>;
-    public tableFormGroup: FormGroup;
+    public tableFormGroup: UntypedFormGroup;
     public nonStickyColumnModel: Partial<AsbTableColumnModel<Partial<T>>> = {};
     public filteredObjectData: T[];
 
@@ -72,7 +72,7 @@ export class AsbStatisticsComponent<T> implements OnInit, OnDestroy {
 
     private subscriptions = new Subscription();
     private stickyColumn: string;
-    constructor(private formBuilder: FormBuilder) {}
+    constructor(private formBuilder: UntypedFormBuilder) {}
 
     ngOnInit(): void {
         this.tableDisplayedColumns = this.initialDisplayedColumns;

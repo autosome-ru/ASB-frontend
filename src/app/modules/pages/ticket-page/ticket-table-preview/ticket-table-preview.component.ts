@@ -19,7 +19,7 @@ import {
 } from 'src/app/models/annotation.model';
 import {ExpSnpModel, AggType} from '../../../../models/data.model';
 import {MatSelectChange} from '@angular/material/select';
-import {FormBuilder, FormControl} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormControl} from '@angular/forms';
 import {MatButtonToggleChange} from '@angular/material/button-toggle';
 import {MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {BehaviorSubject, Observable, Subscription} from "rxjs";
@@ -127,7 +127,7 @@ export class TicketTablePreviewComponent implements OnInit, OnDestroy {
     public tableOpened: boolean;
     public release: ReleaseModel = ananastraRelease;
     public columnModel: AsbTableColumnModel<AnnotationSnpModel>;
-    public columnsControl: FormControl;
+    public columnsControl: UntypedFormControl;
     public tableData: Observable<AnnotationSnpModel[]>;
     public colors: { [base: string]: string } = {
         A: "#0074FF",
@@ -142,7 +142,7 @@ export class TicketTablePreviewComponent implements OnInit, OnDestroy {
     public innerTableData: ExpSnpModel[];
 
 
-    constructor(private formBuilder: FormBuilder,
+    constructor(private formBuilder: UntypedFormBuilder,
                 private dataService: DataService,
                 private matDialog: MatDialog) {
     }
