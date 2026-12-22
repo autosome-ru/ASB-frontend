@@ -4,11 +4,10 @@
     <div style="display: block; width: 100%; height: 100%">
         <canvas *ngIf="chartLoaded"
                 [height]="130"
-                mdbChart
-                chartType="horizontalBar"
+                baseChart
+                [type]="'bar'"
                 [datasets]="chartDatasets"
                 [labels]="chartLabels"
-                [colors]="chartColors"
                 [options]="chartOptions"
                 (chartClick)="chartClicked($event)"
         >

@@ -14,12 +14,12 @@
               <canvas
                 height="180"
                 *ngIf="chartLoaded"
-                mdbChart
-                chartType="doughnut"
+                baseChart
+                [type]="'doughnut'"
                 [datasets]="chartDatasets"
                 [labels]="chartLabels"
-                [colors]="chartColors"
                 [options]="chartOptions"
+                [legend]="false"
                 (chartHover)="chartHovered()"
                 (chartClick)="chartClicked()"
               >

@@ -14,78 +14,62 @@ export class OddsBarComponent implements OnInit {
     @Input()
     public chartData: ChartDataModel;
 
-    public chartDatasets: { data: number[]; label: string }[];
+    public chartDatasets: any[];
     public chartLabels: string[] = [];
     public chartOptions: ChartOptions;
-    public chartColors: Array<any>;
-
 
     constructor() { }
 
     ngOnInit(): void {
         this.chartLabels = this.chartData?.labels;
-        this.chartColors = [
-            {
-                backgroundColor: this.chartData?.obsColors,
-                borderWidth: 2,
-            },
-            {
-                backgroundColor: this.chartData?.expColors,
-                borderWidth: 2,
-            }
-        ];
         this.chartOptions = {
             responsive: true,
             maintainAspectRatio: false,
-            legend: {
-                display: false,
-                position: 'bottom'
-            },
+            indexAxis: 'y',
             layout: {
                 padding: {
                     bottom: 20
                 }
             },
-            scales : {
-                xAxes: [{
-                    ticks: {
-                        min : 0,
-                    }
-                }]
-
-            },
-            tooltips: {
-                custom: item => {
-                    if (item.body) {
-                        item.body = item.body.map((line, index) => {
-                            if (line) {
-                                return {
-                                    ...line,
-                                    lines: [this.chartData.pointLabels[item.dataPoints[0].index][index]]
-                                }
-                            }
-                            return null
-
-                        });
-                        if (this.chartData.FDRs) {
-                            item.footer = [this.chartData.FDRs[item.dataPoints[0].index]]
-                        }
-                        item.height = 75
-                    }
-                    return item
+            plugins: {
+                legend: {
+                    display: false
                 },
+                tooltip: {
+                    callbacks: {
+                        label: (context) => {
+                            const point = this.chartData?.pointLabels?.[context.dataIndex];
+                            const line = Array.isArray(point) ? point[context.datasetIndex] : point;
+                            return line ?? `${context.dataset.label}: ${context.formattedValue}`;
+                        },
+                        footer: (items) => {
+                            const fdr = this.chartData?.FDRs?.[items[0]?.dataIndex];
+                            return fdr ? [fdr] : [];
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    min: 0
+                },
+                y: {
+                }
             }
-        }
+        };
         this.chartDatasets = [
             {
                 data: this.chartData?.observed,
                 label: 'Observed',
+                backgroundColor: this.chartData?.obsColors,
+                borderWidth: 2,
             },
             {
                 data: this.chartData?.expected,
-                label: 'Expected'
+                label: 'Expected',
+                backgroundColor: this.chartData?.expColors,
+                borderWidth: 2,
             }
-        ]
+        ];
     }
-
 }

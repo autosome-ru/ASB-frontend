@@ -1,15 +1,43 @@
 import {
     ChangeDetectionStrategy,
-    Component, EventEmitter,
+    Component,
+    EventEmitter,
     Input,
     OnInit,
-    Output, ViewChild,
+    Output,
     ViewEncapsulation
 } from '@angular/core';
 import {CountModel} from "../../../../models/annotation.model";
 import {TfOrCl} from "../../../../models/data.model";
 import {ChartOptions} from "chart.js";
-import {BaseChartDirective} from "angular-bootstrap-md";
+
+const BAR_COLORS = [
+    'rgba(255, 99, 132)',
+    'rgba(54, 162, 235)',
+    'rgba(255, 206, 86)',
+    'rgba(75, 192, 192)',
+    'rgba(153, 102, 255)',
+    'rgba(255, 159, 64)',
+    'rgba(185, 185, 185)'
+];
+const BAR_COLORS_SOFT = [
+    'rgba(255, 99, 132, 0.7)',
+    'rgba(54, 162, 235, 0.7)',
+    'rgba(255, 206, 86, 0.7)',
+    'rgba(75, 192, 192, 0.7)',
+    'rgba(153, 102, 255, 0.7)',
+    'rgba(255, 159, 64, 0.7)',
+    'rgba(185, 185, 185, 0.7)'
+];
+const BAR_COLORS_FAINT = [
+    'rgba(255, 99, 132, 0.2)',
+    'rgba(54, 162, 235, 0.2)',
+    'rgba(255, 206, 86, 0.2)',
+    'rgba(75, 192, 192, 0.2)',
+    'rgba(153, 102, 255, 0.2)',
+    'rgba(255, 159, 64, 0.2)',
+    'rgba(185, 185, 185, 0.2)'
+];
 
 @Component({
     selector: 'asb-ticket-barplot',
@@ -19,13 +47,10 @@ import {BaseChartDirective} from "angular-bootstrap-md";
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TicketBarplotComponent implements OnInit {
-    @ViewChild(BaseChartDirective)
-    chartDirective: BaseChartDirective;
-
-
     public chartDatasets: Array<any> = [];
     public chartLabels: Array<any> = [];
     private lastHovered: number;
+    private selectedIndexValue: number = null;
 
     @Input()
     public chartLoaded: boolean;
@@ -42,42 +67,8 @@ export class TicketBarplotComponent implements OnInit {
 
     @Input()
     set selectedIndex(value: number) {
-        const backgroundColor1 = [
-            'rgba(255, 99, 132)',
-            'rgba(54, 162, 235)',
-            'rgba(255, 206, 86)',
-            'rgba(75, 192, 192)',
-            'rgba(153, 102, 255)',
-            'rgba(255, 159, 64)',
-            'rgba(185, 185, 185)'
-        ];
-        const backgroundColor2 = [
-            'rgba(255, 99, 132, 0.7)',
-            'rgba(54, 162, 235, 0.7)',
-            'rgba(255, 206, 86, 0.7)',
-            'rgba(75, 192, 192, 0.7)',
-            'rgba(153, 102, 255, 0.7)',
-            'rgba(255, 159, 64, 0.7)',
-            'rgba(185, 185, 185, 0.7)'
-        ];
-
-        const backgroundOpacityColor = [
-            'rgba(255, 99, 132, 0.2)',
-            'rgba(54, 162, 235, 0.2)',
-            'rgba(255, 206, 86, 0.2)',
-            'rgba(75, 192, 192, 0.2)',
-            'rgba(153, 102, 255, 0.2)',
-            'rgba(255, 159, 64, 0.2)',
-            'rgba(185, 185, 185, 0.2)'
-        ];
-        this.chartColors = backgroundColor1.map(
-            (s, i) => {
-                return {
-                    backgroundColor: i === value || value === null ?
-                        [backgroundColor2[i], s] : backgroundOpacityColor[i]
-                }
-            }
-        );
+        this.selectedIndexValue = value;
+        this.rebuildDatasets();
     }
 
     @Output()
@@ -86,7 +77,6 @@ export class TicketBarplotComponent implements OnInit {
     constructor() {
     }
 
-    public chartColors: any[] = [];
     public chartOptions: ChartOptions;
 
     ngOnInit(): void {
@@ -96,104 +86,113 @@ export class TicketBarplotComponent implements OnInit {
         this.chartOptions = {
             responsive: true,
             maintainAspectRatio: false,
-            title: {
-                display: true,
-                fontSize: 16,
-                fontColor: 'rgba(0, 0, 0, 0.87)',
-                fontFamily: 'Roboto, "Helvetica Neue", sans-serif',
-                text: `List of allele-specific binding events`
-            },
+            indexAxis: 'y',
             layout: {
-              padding: {
-                  left: 2,
-                  right: 10
-              }
+                padding: {
+                    left: 2,
+                    right: 10
+                }
             },
-            scales: {
-                xAxes: [{
-                    stacked: true,
-                    gridLines: {
-                        display: false,
-                    },
-                    ticks: {
-                        beginAtZero: true,
-                        display: false,
-                        max: 1
-                    },
-                }],
-                yAxes: [{
-                    stacked: true,
-                    ticks: {
-                        beginAtZero: true,
-                        display: true
-                    },
-                    gridLines: {
-                        display: false,
-                    },
-                }]
-            },
-            animation: {
-                duration: 500,
-                onComplete: () => {
-                    this.chartOptions = {
-                        ...this.chartOptions,
-                        animation: {
-                            duration: 0
+            plugins: {
+                title: {
+                    display: true,
+                    text: `List of allele-specific binding events`,
+                    color: 'rgba(0, 0, 0, 0.87)',
+                    font: {
+                        size: 16,
+                        family: 'Roboto, "Helvetica Neue", sans-serif'
+                    }
+                },
+                tooltip: {
+                    mode: 'nearest',
+                    position: 'nearest',
+                    callbacks: {
+                        label: (context) => {
+                            const item = this.data[context.datasetIndex];
+                            let label = context.dataIndex === 0 ?
+                                (item.expCount / this.expectedTotalCount).toFixed(2) :
+                                item.count;
+                            label = getShortLabel(`${label}`)
+                            if (label) {
+                                label += ': ';
+                            }
+                            label += context.dataset.label;
+                            this.lastHovered = context.datasetIndex
+                            return label;
                         }
                     }
                 }
-            },
-            tooltips: {
-                mode: 'nearest',
-                position: 'nearest',
-                titleFontSize: 0,
-                callbacks: {
-                    label: (tooltipItem, data) => {
-                        let label = (tooltipItem.index == 0 ?
-                            (this.data[tooltipItem.datasetIndex].expCount / this.expectedTotalCount).toFixed(2) :
-                            this.data[tooltipItem.datasetIndex].count) || '' ;
-                        label = getShortLabel(`${label}`)
-                        if (label) {
-                            label += ': ';
-                        }
-                        label += data.datasets[tooltipItem.datasetIndex].label;
-                        this.lastHovered = tooltipItem.datasetIndex
-                        return label;
-                    }
-                }
-            }
-        };
-        const sumCounts = this.data.reduce(
-            (s, pr) => s + pr.count, 0)
-        const expCounts = this.data.reduce(
-            (s, pr) => s + pr.expCount, 0)
-        this.chartDatasets = this.data.map(
-            (s) => {
-                return {
-                    data: [s.expCount/expCounts,
-                        s.count/sumCounts],
-                    label: s.name,
-                    barThickness: [15, 35]
-                }
-            }
-        );
-
-    }
-
-    chartClicked(event) {
-        if (this.chartDirective.getPointDataAtEvent(event)) {
-            this.chartClickEmitter.emit(this.lastHovered)
-        }
-    }
-}
-
-function getShortLabel(label: string): string {
-    let result: string = label;
-    if (result.includes('(')) {
-        result = label.split('(')[0].trim()
-    }
-    if (result.length > 15) {
-        result = result.slice(0, 12) + '...'
-    }
-    return result.trim()
-}
+             },
+             scales: {
+                 x: {
+                     stacked: true,
+                     max: 1,
+                     grid: {
+                         display: false,
+                     },
+                     ticks: {
+                         display: false,
+                     },
+                 },
+                 y: {
+                     stacked: true,
+                     grid: {
+                         display: false,
+                     },
+                 }
+             },
+             animation: {
+                 duration: 500,
+                 onComplete: () => {
+                     this.chartOptions = {
+                         ...this.chartOptions,
+                         animation: {
+                             duration: 0
+                         }
+                     }
+                 }
+             }
+         };
+         this.rebuildDatasets();
+     }
+ 
+     private rebuildDatasets(): void {
+         if (!this.data) {
+             return;
+         }
+         const sumCounts = this.data.reduce(
+             (s, pr) => s + pr.count, 0)
+         const expCounts = this.data.reduce(
+             (s, pr) => s + pr.expCount, 0)
+         this.chartDatasets = this.data.map(
+             (s, i) => {
+                 return {
+                     data: [s.expCount / expCounts,
+                         s.count / sumCounts],
+                     label: s.name,
+                     barThickness: 25,
+                     backgroundColor: i === this.selectedIndexValue || this.selectedIndexValue === null ?
+                         [BAR_COLORS_SOFT[i], BAR_COLORS[i]] : BAR_COLORS_FAINT[i]
+                 }
+             }
+         );
+     }
+ 
+     chartClicked(click: {event?: any, active?: any[]}): void {
+         const active = click?.active;
+         if (active?.length) {
+             this.chartClickEmitter.emit(active[0].datasetIndex ?? this.lastHovered)
+         }
+     }
+ }
+ 
+ function getShortLabel(label: string): string {
+     let result: string = label;
+     if (result.includes('(')) {
+         result = label.split('(')[0].trim()
+     }
+     if (result.length > 15) {
+         result = result.slice(0, 12) + '...'
+     }
+     return result.trim()
+ }
