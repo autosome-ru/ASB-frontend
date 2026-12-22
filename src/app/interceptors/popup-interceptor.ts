@@ -1,13 +1,13 @@
 import {first, map} from "rxjs/operators";
 import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
 import {Location} from "@angular/common";
-import {ActivatedRouteSnapshot, CanDeactivate, Router} from "@angular/router";
+import { ActivatedRouteSnapshot, Router } from "@angular/router";
 import {Observable} from "rxjs";
 import {Injectable} from "@angular/core";
 
 
 @Injectable()
-export class CloseDialogOnRouteService implements CanDeactivate<any> {
+export class CloseDialogOnRouteService  {
 
     constructor(private dialog: MatDialog,
                 private readonly location: Location,
