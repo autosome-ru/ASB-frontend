@@ -19,3 +19,34 @@
 
 
 @import "styles/main.css";
+
+/* After the Angular Material 13 -> 22 upgrade, MDC list styles started leaking
+   onto the navbar links (they carry `mat-list-item` for the mobile menu, and
+   in Material 22 those styles are no longer scoped under `.mat-list-base`).
+   That made the links 70px wide with clipped text and painted the label text
+   black on the dark navbar. Restore the pre-upgrade appearance. */
+nav.navbar {
+    a.nav-link.mat-mdc-list-item {
+        display: block;
+        width: auto;
+        height: auto;
+        overflow: visible;
+
+        .mdc-list-item__content,
+        .mdc-list-item__primary-text {
+            display: block;
+            width: auto;
+            height: auto;
+            padding: 0;
+            color: inherit;
+        }
+    }
+
+    /* Material 22 also bumped mat-icon-button from 40x40 to 48x48;
+       restore the pre-upgrade size for the navbar icon buttons. */
+    button.mat-mdc-icon-button {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+}
