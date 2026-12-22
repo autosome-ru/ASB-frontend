@@ -7,12 +7,12 @@ import {
 } from "@angular/core";
 import {AsbServerSideModel, AsbTableColumnModel, AsbTableDisplayedColumns} from "src/app/models/table.model";
 import {MatSort, SortDirection} from "@angular/material/sort";
-import {MatPaginator} from "@angular/material/paginator";
+import {MatLegacyPaginator as MatPaginator} from "@angular/material/legacy-paginator";
 import {merge, Observable, Subscription} from "rxjs";
 import {AsbBackendDataSource} from "./server-side-table.component";
 import {map, tap} from "rxjs/operators";
 import {AsbPopoverComponent} from "../../popover-template/popover.component";
-import {MatDialog} from "@angular/material/dialog";
+import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
 
 
 @Component({

@@ -18,14 +18,14 @@ import {
     BackgroundSelect,
     PingDataModel, StatsDataModel
 } from 'src/app/models/annotation.model';
-import {MatTabGroup} from '@angular/material/tabs';
+import {MatLegacyTabGroup as MatTabGroup} from '@angular/material/legacy-tabs';
 import {DownloadTableType} from '../../../models/data.model';
 import {DownloadService} from 'src/app/services/download.service';
 import {FileSaverService} from 'ngx-filesaver';
 import {AnnotationStoreState} from "../../../store/reducer/ananastra";
 import {ReleaseModel} from "../../../models/releases.model";
 import {ananastraRelease, releasesList} from "../../../helpers/constants/releases";
-import {MatSnackBar} from "@angular/material/snack-bar";
+import {MatLegacySnackBar as MatSnackBar} from "@angular/material/legacy-snack-bar";
 import {Clipboard} from "@angular/cdk/clipboard";
 import {SeoService} from "../../../services/seo.servise";
 import {getTextByStepNameAnanas} from "../../../helpers/text-helpers/tour.ananas.helper";

@@ -18,10 +18,10 @@ import {
     StatsDataModel
 } from 'src/app/models/annotation.model';
 import {ExpSnpModel, TfOrCl} from '../../../../models/data.model';
-import {MatSelectChange} from '@angular/material/select';
+import {MatLegacySelectChange as MatSelectChange} from '@angular/material/legacy-select';
 import {UntypedFormBuilder, UntypedFormControl} from '@angular/forms';
 import {MatButtonToggleChange} from '@angular/material/button-toggle';
-import {MatDialog, MatDialogRef} from "@angular/material/dialog";
+import {MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef} from "@angular/material/legacy-dialog";
 import {BehaviorSubject, Observable, Subscription} from "rxjs";
 import {getTextByStepNameAnanas} from "../../../../helpers/text-helpers/tour.ananas.helper";
 import {ReleaseModel} from "../../../../models/releases.model";

@@ -13,7 +13,7 @@ import {AppState} from "../../../store/reducer/adastra";
 import * as fromActions from "src/app/store/action/adastra";
 import {Store} from "@ngrx/store";
 import * as fromSelectors from "src/app/store/selector/adastra";
-import {MatPaginator, PageEvent} from "@angular/material/paginator";
+import {MatLegacyPaginator as MatPaginator, LegacyPageEvent as PageEvent} from "@angular/material/legacy-paginator";
 import {MatButtonToggleChange} from "@angular/material/button-toggle";
 import {GeneModel, SearchQueryModel, SearchResultsModel} from "../../../models/search-query.model";
 import {SearchComponent} from "../../shared/search-template/search.component";
