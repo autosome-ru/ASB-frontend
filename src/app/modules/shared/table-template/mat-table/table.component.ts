@@ -19,7 +19,8 @@ import {UntypedFormBuilder, UntypedFormControl} from "@angular/forms";
     templateUrl: "./table.component.html",
     styleUrls: ["./table.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 
 export class AsbTableComponent<T> implements AfterViewInit, OnChanges, OnInit {

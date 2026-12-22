@@ -20,7 +20,8 @@ import {MatDialog} from "@angular/material/dialog";
     templateUrl: "./table-server.component.html",
     styleUrls: ["../mat-table/table.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 
 export class AsbServerTableComponent<T> implements OnChanges, OnDestroy {

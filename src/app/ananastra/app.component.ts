@@ -11,11 +11,12 @@ import {BehaviorSubject, Subscription} from "rxjs";
 import {map} from "rxjs/operators";
 
 @Component({
-  selector: 'astra-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.less'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'astra-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.less'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 
 export class AppComponent implements AfterViewInit, OnDestroy {

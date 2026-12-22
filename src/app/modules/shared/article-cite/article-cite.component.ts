@@ -5,7 +5,8 @@ import {ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation} fr
     templateUrl: './article-cite.component.html',
     styleUrls: ['./article-cite.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ArticleCiteComponent implements OnInit {
 

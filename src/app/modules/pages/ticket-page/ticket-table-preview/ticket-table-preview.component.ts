@@ -34,7 +34,8 @@ import {DataService} from "../../../../services/data.service";
     templateUrl: './ticket-table-preview.component.html',
     styleUrls: ['./ticket-table-preview.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TicketTablePreviewComponent implements OnInit, OnDestroy {
     @ViewChild("genomePositionViewTemplate", {static: true})

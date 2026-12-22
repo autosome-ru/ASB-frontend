@@ -44,7 +44,8 @@ const BAR_COLORS_FAINT = [
     templateUrl: './ticket-barplot.component.html',
     styleUrls: ['./ticket-barplot.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TicketBarplotComponent implements OnInit {
     public chartDatasets: Array<any> = [];

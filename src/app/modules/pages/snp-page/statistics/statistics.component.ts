@@ -24,7 +24,8 @@ import {TfSnpModel} from "../../../../models/data.model";
     templateUrl: "./statistics.component.html",
     styleUrls: ["../snp-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbStatisticsComponent<T> implements OnInit, OnDestroy {
     @ViewChild("tableViewTFCL", {static: true})

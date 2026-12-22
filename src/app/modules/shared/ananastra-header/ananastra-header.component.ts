@@ -6,9 +6,10 @@ import { BreakpointObserver} from '@angular/cdk/layout';
 import {Subscription} from "rxjs";
 
 @Component({
-  selector: 'asb-ananastra-header',
-  templateUrl: './ananastra-header.component.html',
-  styleUrls: ['./ananastra-header.component.less']
+    selector: 'asb-ananastra-header',
+    templateUrl: './ananastra-header.component.html',
+    styleUrls: ['./ananastra-header.component.less'],
+    standalone: false
 })
 export class AnanastraHeaderComponent implements OnInit, OnDestroy {
     public searchGroup: UntypedFormGroup;

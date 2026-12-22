@@ -8,7 +8,8 @@ import {getTextByStepNameAdastra} from "../../../../../helpers/text-helpers/tour
     templateUrl: "./snp-header.component.html",
     styleUrls: ["../snp-card.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbSnpHeaderComponent implements OnInit {
     @HostBinding('snp-header')

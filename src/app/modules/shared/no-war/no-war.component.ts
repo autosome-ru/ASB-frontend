@@ -9,7 +9,8 @@ import {recentRelease} from "../../../helpers/constants/releases";
     templateUrl: './no-war.component.html',
     styleUrls: ['./no-war.component.less'],
     encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class NoWarComponent implements AfterViewInit {
 

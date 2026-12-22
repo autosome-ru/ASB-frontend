@@ -6,7 +6,8 @@ import {AsbPopoverComponent} from "../popover-template/popover.component";
     templateUrl: "./layout.component.html",
     styleUrls: ["./layout.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class LayoutComponent implements OnInit {
     @ViewChild('popover')

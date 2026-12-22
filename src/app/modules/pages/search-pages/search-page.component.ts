@@ -32,7 +32,8 @@ import {ReleasesService} from "../../../services/releases.service";
     templateUrl: "./search-page.component.html",
     styleUrls: ["./search-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class SearchPageComponent implements OnInit, OnDestroy {
     @ViewChild("searchTableComponent", {static: true})

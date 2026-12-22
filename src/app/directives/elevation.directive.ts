@@ -1,7 +1,8 @@
 import { Directive, ElementRef, HostListener, Input, Renderer2, OnChanges, SimpleChanges } from "@angular/core";
 
 @Directive({
-    selector: "[asbElevation]"
+    selector: "[asbElevation]",
+    standalone: false
 })
 export class AsbElevationDirective implements OnChanges {
 

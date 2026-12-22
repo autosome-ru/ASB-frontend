@@ -16,7 +16,8 @@ import {AppState} from "../../store/reducer/adastra";
     </ngb-alert>
     <router-outlet></router-outlet>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class FutureComponent implements OnInit {
     @HostBinding("class.asb-future")

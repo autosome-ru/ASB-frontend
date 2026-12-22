@@ -35,7 +35,8 @@ import {ReleaseModel} from "../../../models/releases.model";
     templateUrl: "./snp-page.component.html",
     styleUrls: ["./snp-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class SnpPageComponent implements OnInit, OnDestroy {
     @ViewChild("cellLines", {static: true})

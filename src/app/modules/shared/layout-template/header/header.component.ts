@@ -22,6 +22,7 @@ import {getTextByStepNameAdastra} from "../../../../helpers/text-helpers/tour.ad
     styleUrls: ["./header.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbHeaderComponent implements OnInit {
     @HostBinding("class.asb-header")

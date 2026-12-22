@@ -1,7 +1,8 @@
 import { Directive, Output, EventEmitter, HostBinding, HostListener } from '@angular/core';
 
 @Directive({
-  selector: '[astraDragDrop]'
+    selector: '[astraDragDrop]',
+    standalone: false
 })
 export class DragDropDirective {
 

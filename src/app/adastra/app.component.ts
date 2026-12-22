@@ -32,6 +32,7 @@ import {filter} from "rxjs/operators";
     templateUrl: "./app.component.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     @HostBinding("class.asb-app")

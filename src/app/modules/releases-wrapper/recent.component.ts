@@ -6,7 +6,8 @@ import {Observable} from "rxjs";
     selector: "asb-recent",
     templateUrl: './recent.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class RecentComponent implements OnInit {
     public queryParams$: Observable<Params>;

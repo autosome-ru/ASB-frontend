@@ -15,6 +15,7 @@ import {Store} from "@ngrx/store";
     styleUrls: ["./page-not-found.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class PageNotFoundComponent implements OnInit {
     private readonly response: Response;

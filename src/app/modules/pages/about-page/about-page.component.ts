@@ -9,7 +9,8 @@ import {SeoService} from "src/app/services/seo.servise";
     templateUrl: "./about-page.component.html",
     styleUrls: ["./about-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AboutPageComponent implements OnInit {
 

@@ -37,7 +37,17 @@ export function app(): express.Express {
     ? join(distFolder, 'index.original.html')
     : join(distFolder, 'index.html');
 
-  const commonEngine = new CommonEngine();
+  // Angular 19: CommonEngine проверяет hostname запроса против allowlist
+  // (защита от SSRF/DNS-rebinding). Без настройки весь трафик молча
+  // деградирует в клиентский рендеринг.
+  const commonEngine = new CommonEngine({
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      'autosome.org',
+      '*.autosome.org',
+    ],
+  });
 
   server.set('view engine', 'html');
   server.set('views', distFolder);

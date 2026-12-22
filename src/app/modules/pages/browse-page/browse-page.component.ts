@@ -37,7 +37,8 @@ import {recentRelease} from "../../../helpers/constants/releases";
     templateUrl: "./browse-page.component.html",
     styleUrls: ["./browse-page.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class BrowsePageComponent implements OnInit, OnDestroy {
     @ViewChild("tableTfView", {static: true})

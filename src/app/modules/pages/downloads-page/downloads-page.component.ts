@@ -10,7 +10,8 @@ import {releasesList} from "../../../helpers/constants/releases";
     selector: "asb-downloads-page",
     templateUrl: "./downloads-page.component.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class DownloadsPageComponent implements OnInit {
     public releasesList: ReleaseModel[];

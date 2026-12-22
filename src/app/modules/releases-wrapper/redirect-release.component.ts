@@ -7,7 +7,8 @@ import {Location} from "@angular/common";
     selector: "redirect",
     template: "",
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class RedirectReleaseComponent implements OnInit {
     constructor(private router: Router, private location: Location) { }

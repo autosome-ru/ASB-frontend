@@ -12,6 +12,7 @@ import {Store} from "@ngrx/store";
     styleUrls: ["./footer.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class AsbFooterComponent implements OnInit {
     @HostBinding("class.asb-footer")

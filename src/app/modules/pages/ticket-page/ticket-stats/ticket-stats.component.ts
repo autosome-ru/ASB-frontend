@@ -22,6 +22,7 @@ import {AsbTableColumnModel, AsbTableDisplayedColumns} from "../../../../models/
     styleUrls: ['./ticket-stats.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class TicketStatsComponent implements OnInit {
     @ViewChild('fdrViewTemplate', {static: true})

@@ -15,7 +15,8 @@ import {calculateColor} from "src/app/helpers/helper/colors.helper";
     templateUrl: "./snp-buttons.component.html",
     styleUrls: ["../snp-card.component.less"],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 
 
