@@ -7,4 +7,3 @@ if (environment.production) {
 }
 
 export { AppServerModule } from "./app/adastra/app.server.module";
-export { renderModuleFactory } from "@angular/platform-server";

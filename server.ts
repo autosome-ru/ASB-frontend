@@ -16,7 +16,10 @@ import {RESPONSE} from "@nguniversal/express-engine/tokens";
 import {enableProdMode} from "@angular/core";
 // ssr DOM
 enableProdMode()
-const domino = require('domino');
+// domino НЕ бандлим webpack-ом: минификация переименовывает функции, и таблица
+// диспетча domino по c.name ломается (impl.HTMLTemplateElement === undefined).
+// Загружаем из node_modules в рантайме.
+const domino = eval("require")("domino");
 const fs = require('fs');
 const path = require('path');
 // index from browser build!
