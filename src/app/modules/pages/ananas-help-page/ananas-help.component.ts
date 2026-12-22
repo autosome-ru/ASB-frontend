@@ -9,7 +9,7 @@ import {
 import {MatExpansionPanel} from "@angular/material/expansion";
 import {ActivatedRoute, Router} from "@angular/router";
 import {Subscription} from "rxjs";
-import {MatDialog} from "@angular/material/dialog";
+import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
 import {SeoModel} from "../../../models/seo.model";
 import {SeoService} from "../../../services/seo.servise";
 import {recentRelease} from "../../../helpers/constants/releases";

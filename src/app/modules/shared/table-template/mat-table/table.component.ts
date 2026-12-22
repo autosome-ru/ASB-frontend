@@ -7,10 +7,10 @@ import {
 } from "@angular/core";
 import {AsbTableColumnModel, AsbTableDisplayedColumns} from "src/app/models/table.model";
 import {MatSort, SortDirection} from "@angular/material/sort";
-import {MatPaginator} from "@angular/material/paginator";
-import {MatTableDataSource} from "@angular/material/table";
+import {MatLegacyPaginator as MatPaginator} from "@angular/material/legacy-paginator";
+import {MatLegacyTableDataSource as MatTableDataSource} from "@angular/material/legacy-table";
 import {AsbPopoverComponent} from "../../popover-template/popover.component";
-import {MatDialog} from "@angular/material/dialog";
+import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
 import {UntypedFormBuilder, UntypedFormControl} from "@angular/forms";
 
 
