@@ -14,7 +14,7 @@ import {MatExpansionPanel} from "@angular/material/expansion";
 import {DataService} from "../../../services/data.service";
 import {Subscription} from "rxjs";
 import {ToastrService} from "ngx-toastr";
-import {HttpErrorResponse} from "@angular/common/http";
+import { HttpErrorResponse } from "@angular/common/http";
 import {FileSaverService} from "ngx-filesaver";
 import {getTextByStepNameAdastra} from "../../../helpers/text-helpers/tour.adastra.helper";
 import {isPlatformBrowser} from "@angular/common";

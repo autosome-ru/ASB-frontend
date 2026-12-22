@@ -10,7 +10,7 @@ import {BrowserModule} from "@angular/platform-browser";
 import {AsbRoutingModule} from "./asb-routing.module";
 import {AppComponent} from "./app.component";
 import {ToastrModule} from "ngx-toastr";
-import {HTTP_INTERCEPTORS} from "@angular/common/http";
+import { HTTP_INTERCEPTORS } from "@angular/common/http";
 
 import {ReleasesWrapperModule} from "../modules/releases-wrapper/releases-wrapper.module";
 import {JoyrideModule} from "ngx-joyride";

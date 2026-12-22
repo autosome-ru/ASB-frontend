@@ -4,21 +4,21 @@
 +mat.core()
 
 // Define the palettes for your theme.
-$candy-app-primary: mat.define-palette(mat.$teal-palette)
-$candy-app-accent:  mat.define-palette(mat.$blue-grey-palette)
+$candy-app-primary: mat.m2-define-palette(mat.$m2-teal-palette)
+$candy-app-accent:  mat.m2-define-palette(mat.$m2-blue-grey-palette)
 
 // The warn palette is optional (defaults to red).
-$candy-app-warn: mat.define-palette(mat.$red-palette)
+$candy-app-warn: mat.m2-define-palette(mat.$m2-red-palette)
 
 .theme-primary-color
-    background: mat.get-color-from-palette($candy-app-primary)
+    background: mat.m2-get-color-from-palette($candy-app-primary)
 .theme-accent-color
-    background: darken(mat.get-color-from-palette($candy-app-accent), 30%)
+    background: darken(mat.m2-get-color-from-palette($candy-app-accent), 30%)
 .theme-primary-border
-    border-bottom: 1px solid mat.get-color-from-palette($candy-app-primary)
+    border-bottom: 1px solid mat.m2-get-color-from-palette($candy-app-primary)
 
 // Create the theme object (a Sass map containing all of the palettes).
-$candy-app-theme: mat.define-light-theme((color: (primary: $candy-app-primary, accent: $candy-app-accent, warn: $candy-app-warn)))
+$candy-app-theme: mat.m2-define-light-theme((color: (primary: $candy-app-primary, accent: $candy-app-accent, warn: $candy-app-warn)))
 
 // Include theme styles for core and each component used in your app.
 +mat.all-component-themes($candy-app-theme)
