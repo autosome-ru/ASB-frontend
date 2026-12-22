@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpEventType} from '@angular/common/http';
+import { HttpClient, HttpEventType } from '@angular/common/http';
 import {BehaviorSubject, Observable, of} from 'rxjs';
 import {mergeMap} from 'rxjs/operators';
 import {UrlService} from "./url.service";

@@ -23,7 +23,7 @@ import {AsbConfirmDialogComponent} from "../modules/shared/popover-template/conf
 import {DataService} from "../services/data.service";
 import {JoyrideModule} from "ngx-joyride";
 import {AnanastraHeaderModule} from "../modules/shared/ananastra-header/ananastra-header.module";
-import {HTTP_INTERCEPTORS} from "@angular/common/http";
+import { HTTP_INTERCEPTORS } from "@angular/common/http";
 import {ErrorsInterceptor} from "../interceptors/errors-interceptor";
 import {SeoService} from "../services/seo.servise";
 import {CloseDialogOnRouteService} from "../interceptors/popup-interceptor";

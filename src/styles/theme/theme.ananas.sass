@@ -5,25 +5,25 @@
 +mat.core()
 
 // Define the palettes for your theme.
-$app-primary: mat.define-palette($dark-yellow-ananas)
-$app-accent:  mat.define-palette($yellow-ananas)
+$app-primary: mat.m2-define-palette($dark-yellow-ananas)
+$app-accent:  mat.m2-define-palette($yellow-ananas)
 
 // The warn palette is optional (defaults to red).
-$app-warn: mat.define-palette(mat.$red-palette)
+$app-warn: mat.m2-define-palette(mat.$m2-red-palette)
 .theme-primary-border
-    border-bottom: 1px solid mat.get-color-from-palette($app-primary)
+    border-bottom: 1px solid mat.m2-get-color-from-palette($app-primary)
 .theme-primary-color
-    background: mat.get-color-from-palette($app-primary)
+    background: mat.m2-get-color-from-palette($app-primary)
 .theme-accent-color
-    background: darken(mat.get-color-from-palette($app-accent), 30%)
+    background: darken(mat.m2-get-color-from-palette($app-accent), 30%)
 .tour-button
-    background: mat.get-color-from-palette($app-accent, A400) !important
+    background: mat.m2-get-color-from-palette($app-accent, A400) !important
 .theme-accent-color-font
-    color: mat.get-color-from-palette($app-accent, 500)
+    color: mat.m2-get-color-from-palette($app-accent, 500)
 .theme-primary-color-font
-    color: mat.get-color-from-palette($app-primary, 500) !important
+    color: mat.m2-get-color-from-palette($app-primary, 500) !important
 // Create the theme object (a Sass map containing all of the palettes).
-$candy-app-theme: mat.define-light-theme((color: (primary: $app-primary, accent: $app-accent, warn: $app-warn)))
+$candy-app-theme: mat.m2-define-light-theme((color: (primary: $app-primary, accent: $app-accent, warn: $app-warn)))
 
 // Include theme styles for core and each component used in your app.
 +mat.all-component-themes($candy-app-theme)
