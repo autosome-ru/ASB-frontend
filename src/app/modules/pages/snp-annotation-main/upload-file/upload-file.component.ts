@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
 import {UploadService} from 'src/app/services/upload.service';
 import {BehaviorSubject, Subscription} from 'rxjs';
-import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import {UntypedFormBuilder, FormControl, UntypedFormGroup} from '@angular/forms';
 import * as fromActions from 'src/app/store/action/ananastra';
 import {AnnotationStoreState} from 'src/app/store/reducer/ananastra';
 import {Router} from '@angular/router';
@@ -28,7 +28,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   private firstSubmit: boolean = true;
   public file = null;
   public isHovered: boolean;
-  public formGroup: FormGroup;
+  public formGroup: UntypedFormGroup;
   public fdrOptions: string[] = fdrOptions.filter(d => d !== '0.25');
   // public esOptions: string[] = esOptions;
   public backgroundOptions: BackgroundSelect[] = ['LD-EUR', 'LD-AFR', 'LD-ASN', 'LOCAL', 'WG'];
@@ -37,7 +37,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
               private store: Store<AnnotationStoreState>,
               private router: Router,
               private toastr: ToastrService,
-              private formBuilder: FormBuilder) { }
+              private formBuilder: UntypedFormBuilder) { }
 
   ngOnInit(): void {
     this.formGroup = this.formBuilder.group({

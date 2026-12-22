@@ -16,8 +16,8 @@ import {
 import {
     AbstractControl,
     ControlValueAccessor,
-    FormBuilder,
-    FormGroup,
+    UntypedFormBuilder,
+    UntypedFormGroup,
     NG_VALUE_ACCESSOR,
     NgControl,
 } from "@angular/forms";
@@ -36,7 +36,7 @@ function isValidChromosome(chromosome: string): boolean {
     return !!chromosome.match(/^([1-9]|1\d|2[0-2]|X|Y)$/);
 }
 
-export function validateGroup(form: FormGroup) {
+export function validateGroup(form: UntypedFormGroup) {
     const formValue = form.value as ChromPos;
     if (formValue) {
         if (formValue.chr) {
@@ -152,7 +152,7 @@ export class AsbChrPosInputComponent implements OnInit,
         const n = this.chromPos.value as ChromPos;
         return !n.chr && !n.pos;
     }
-    constructor(private formBuilder: FormBuilder,
+    constructor(private formBuilder: UntypedFormBuilder,
                 private _focusMonitor: FocusMonitor,
                 public injector: Injector,
                 @Optional() @Inject(MAT_FORM_FIELD) public _formField: MatFormField,
@@ -178,7 +178,7 @@ export class AsbChrPosInputComponent implements OnInit,
     focused = false;
     ngControl: NgControl;
 
-    chromPos: FormGroup;
+    chromPos: UntypedFormGroup;
 
     onChange = (_: any) => {};
     onTouched = () => {};

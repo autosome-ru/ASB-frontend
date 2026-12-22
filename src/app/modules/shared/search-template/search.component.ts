@@ -10,7 +10,7 @@ import {
     Output,
     ViewChild, ViewEncapsulation
 } from "@angular/core";
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormGroup} from "@angular/forms";
 import {Store} from "@ngrx/store";
 import {AppState} from "src/app/store/indexes";
 import * as fromSelectors from "src/app/store/selector/adastra";
@@ -96,7 +96,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     readonly phenotypes: string[] = Object.keys(phenotypesModelExample);
     readonly concordances: string[] = Object.keys(concordanceModelExample);
 
-    public searchForm: FormGroup;
+    public searchForm: UntypedFormGroup;
     public searchOptions$: Observable<{tf: SearchHintModel[], cl: SearchHintModel[]}>;
     public searchOptionsLoading$: Observable<{ tf: boolean, cl: boolean }>;
     public currentRelease$: Observable<ReleaseModel>;
@@ -117,7 +117,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     }
 
     constructor(
-        private formBuilder: FormBuilder,
+        private formBuilder: UntypedFormBuilder,
         private store: Store<AppState>,
         private router: Router,
         private route: ActivatedRoute,

@@ -1,5 +1,5 @@
 import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormGroup} from "@angular/forms";
 import {Router} from "@angular/router";
 import {getTextByStepNameAnanas} from "../../../helpers/text-helpers/tour.ananas.helper";
 import { BreakpointObserver} from '@angular/cdk/layout';
@@ -11,10 +11,10 @@ import {Subscription} from "rxjs";
   styleUrls: ['./ananastra-header.component.less']
 })
 export class AnanastraHeaderComponent implements OnInit, OnDestroy {
-    public searchGroup: FormGroup;
+    public searchGroup: UntypedFormGroup;
     searchOpened: boolean = false;
     private subscriptions = new Subscription()
-    constructor(private formBuilder: FormBuilder, private router: Router,
+    constructor(private formBuilder: UntypedFormBuilder, private router: Router,
                 private changeDetectorRef: ChangeDetectorRef,
                 private breakpointObserver: BreakpointObserver) {
     }

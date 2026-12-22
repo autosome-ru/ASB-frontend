@@ -11,7 +11,7 @@ import {MatPaginator} from "@angular/material/paginator";
 import {MatTableDataSource} from "@angular/material/table";
 import {AsbPopoverComponent} from "../../popover-template/popover.component";
 import {MatDialog} from "@angular/material/dialog";
-import {FormBuilder, FormControl} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormControl} from "@angular/forms";
 
 
 @Component({
@@ -100,13 +100,13 @@ export class AsbTableComponent<T> implements AfterViewInit, OnChanges, OnInit {
 
     @Output()
     public rowClickEmitter = new EventEmitter<T>();
-    public columnsControl: FormControl;
+    public columnsControl: UntypedFormControl;
 
 
 
     constructor(
         private dialog: MatDialog,
-        private formBuilder: FormBuilder
+        private formBuilder: UntypedFormBuilder
     ) {}
 
     ngOnInit() {

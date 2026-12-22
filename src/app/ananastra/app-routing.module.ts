@@ -4,8 +4,7 @@ const routerOptions: ExtraOptions = {
     scrollPositionRestoration: 'enabled',
     anchorScrolling: 'enabled',
     scrollOffset: [0, 20],
-    initialNavigation: 'enabled',
-    relativeLinkResolution: 'legacy'
+    initialNavigation: 'enabledBlocking',
 }
 const routes: Routes = [
     {
