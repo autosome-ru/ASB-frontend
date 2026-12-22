@@ -11,7 +11,7 @@ import {ActivatedRoute,  Router} from "@angular/router";
 import {ClSnpCutModel, SnpSearchModel, TfSnpCutModel} from "../../../../models/data.model";
 import {AsbServerSideModel, AsbTableColumnModel, AsbTableDisplayedColumns} from "../../../../models/table.model";
 import {SearchParamsModel, SearchResultsModel} from "../../../../models/search-query.model";
-import {MatLegacyPaginator as MatPaginator} from "@angular/material/legacy-paginator";
+import {MatPaginator} from "@angular/material/paginator";
 import {baseToColors} from "../../../../helpers/helper/colors.helper";
 import {Observable} from "rxjs";
 import {map} from "rxjs/operators";

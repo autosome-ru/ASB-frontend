@@ -10,7 +10,7 @@ import {
 
 import {AsbTableColumnModel, AsbTableDisplayedColumns} from "src/app/models/table.model";
 import {UntypedFormBuilder, UntypedFormGroup} from "@angular/forms";
-import {MatLegacySelectChange as MatSelectChange} from "@angular/material/legacy-select";
+import {MatSelectChange} from "@angular/material/select";
 import {getPaginatorOptions} from "../../../../helpers/helper/check-functions.helper";
 import {AsbTableComponent} from "../../../shared/table-template/mat-table/table.component";
 import {Subscription} from "rxjs";

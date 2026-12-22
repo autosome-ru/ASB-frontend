@@ -9,7 +9,7 @@ import {JoyrideService} from "ngx-joyride";
 import {ReleaseModel} from "src/app/models/releases.model";
 import {Observable, Subscription} from "rxjs";
 import {JoyrideOptions} from "ngx-joyride/lib/models/joyride-options.class";
-import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
+import {MatDialog} from "@angular/material/dialog";
 import {AsbConfirmDialogComponent} from "../popover-template/confirm-dialog/confirm-dialog.component";
 
 @Component({

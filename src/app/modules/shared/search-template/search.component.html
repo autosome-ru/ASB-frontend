@@ -447,7 +447,6 @@
                 Example
             </button>
         </div>
-
         <ng-container *ngIf="_checkToDisplay('dnase')">
             <mat-form-field
                 class="col-12 field-without-hint"
@@ -457,7 +456,7 @@
                 [stepContentParams]="getTextByStepName('search-dnase-list')"
                 stepPosition="bottom"
             >
-                <mat-chip-list #chipListDnase aria-label="Cell type selection">
+                <mat-chip-set #chipListDnase aria-label="Cell type selection">
                     <mat-chip
                         *ngFor="let option of searchForm.get('dnaseList').value"
                         selectable
@@ -480,7 +479,7 @@
                         [matChipInputFor]="chipListDnase"
                         (matChipInputTokenEnd)="_addChip($event, 'dnase')"
                     >
-                </mat-chip-list>
+                </mat-chip-set>
                 <mat-autocomplete #autoDnase="matAutocomplete"
                                   [autoActiveFirstOption]="!(searchOptionsLoading$ | async).dnase"
                                   (optionSelected)="_selectOption($event, 'dnase')"
@@ -490,10 +489,10 @@
                             <span>{{option.name + " | "}}</span>
                             <small>&nbsp;Total ASVs:
                                 <span *ngIf="(currentRelease$ | async).majorVersion == 3">
-                                        {{option.aggregatedSnpCount010}}&nbsp;@10% FDR, {{option.aggregatedSnpCount}}&nbsp;@25% FDR
+                                        {{option.aggregatedSnpCount010}}&nbsp;&#64;10% FDR, {{option.aggregatedSnpCount}}&nbsp;&#64;25% FDR
                                     </span>
                                 <span *ngIf="(currentRelease$ | async).majorVersion >= 4">
-                                        {{option.aggregatedSnpCount005}}&nbsp;@5% FDR, {{option.aggregatedSnpCount}}&nbsp;@25% FDR
+                                        {{option.aggregatedSnpCount005}}&nbsp;&#64;5% FDR, {{option.aggregatedSnpCount}}&nbsp;&#64;25% FDR
                                     </span>
                                 <span *ngIf="(currentRelease$ | async).majorVersion < 3">
                                         {{option.aggregatedSnpCount}}

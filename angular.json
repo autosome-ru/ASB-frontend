@@ -77,18 +77,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "ad-astra:build"
+            "buildTarget": "ad-astra:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "ad-astra:build:production"
+              "buildTarget": "ad-astra:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ad-astra:build"
+            "buildTarget": "ad-astra:build"
           }
         },
         "test": {
@@ -135,7 +135,7 @@
           "defaultConfiguration": ""
         },
         "serve-ssr": {
-          "builder": "@nguniversal/builders:ssr-dev-server",
+          "builder": "@angular-devkit/build-angular:ssr-dev-server",
           "options": {
             "browserTarget": "ad-astra:build",
             "serverTarget": "ad-astra:server"
@@ -148,7 +148,7 @@
           }
         },
         "prerender": {
-          "builder": "@nguniversal/builders:prerender",
+          "builder": "@angular-devkit/build-angular:prerender",
           "options": {
             "browserTarget": "ad-astra:build:production",
             "serverTarget": "ad-astra:server:production",
@@ -232,18 +232,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "ananas:build"
+            "buildTarget": "ananas:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "ananas:build:production"
+              "buildTarget": "ananas:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ananas:build"
+            "buildTarget": "ananas:build"
           }
         }
       }

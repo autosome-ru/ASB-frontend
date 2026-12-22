@@ -1,110 +1,85 @@
-/***************************************************************************************************
- * Load `$localize` onto the global scope - used if i18n tags appear in Angular templates.
- */
-import "@angular/localize/init";
-import "zone.js/node";
 
-import { ngExpressEngine } from "@nguniversal/express-engine";
-import * as express from "express";
-import { join } from "path";
+import 'zone.js/node';
 
-import { AppServerModule } from "./src/main.server";
+import { APP_BASE_HREF } from '@angular/common';
+import { CommonEngine } from '@angular/ssr';
+import * as express from 'express';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { AppServerModule } from './src/main.server';
+import { REQUEST, RESPONSE } from './src/express.tokens';
 
-import { APP_BASE_HREF } from "@angular/common";
-import { existsSync } from "fs";
-import {RESPONSE} from "@nguniversal/express-engine/tokens";
-import {enableProdMode} from "@angular/core";
-// ssr DOM
-enableProdMode()
+// ssr DOM mocks (перенесено со старой реализации на @nguniversal):
 // domino НЕ бандлим webpack-ом: минификация переименовывает функции, и таблица
 // диспетча domino по c.name ломается (impl.HTMLTemplateElement === undefined).
 // Загружаем из node_modules в рантайме.
-const domino = eval("require")("domino");
-const fs = require('fs');
-const path = require('path');
-// index from browser build!
-const distFolder = join(process.cwd(), "dist/adastra/browser");
-const template = fs.readFileSync(path.join(distFolder, 'index.html')).toString();
-// for mock global window by domino
+const domino = eval('require')('domino');
+const fs = require('node:fs');
+const path = require('node:path');
+const distFolderForMock = join(process.cwd(), 'dist/adastra/browser');
+const template = fs.readFileSync(path.join(distFolderForMock, 'index.html')).toString();
 const win = domino.createWindow(template);
-// mock
 global['window'] = win;
 Object.defineProperty(global, 'navigator', { value: win.navigator, configurable: true });
-// not implemented property and functions
+// не реализованные свойства и функции
 Object.defineProperty(win.document.body.style, 'transform', {
-    value: () => {
-        return {
-            enumerable: true,
-            configurable: true,
-        };
-    },
+  value: () => ({ enumerable: true, configurable: true }),
 });
-
-// mock documnet
 global['document'] = win.document;
-// othres mock
 global['CSS'] = null;
-// global['XMLHttpRequest'] = require('xmlhttprequest').XMLHttpRequest;
 global['Prism'] = null;
+
 // The Express app is exported so that it can be used by serverless Functions.
-export function app() {
+export function app(): express.Express {
   const server = express();
+  const distFolder = join(process.cwd(), 'dist/adastra/browser');
+  const indexHtml = existsSync(join(distFolder, 'index.original.html'))
+    ? join(distFolder, 'index.original.html')
+    : join(distFolder, 'index.html');
 
-  const indexHtml = existsSync(join(distFolder, "index.original.html")) ? "index.original.html" : "index";
+  const commonEngine = new CommonEngine();
 
-  // Our Universal express-engine (found @ https://github.com/angular/universal/tree/master/modules/express-engine)
-  server.engine("html", ngExpressEngine({
-    bootstrap: AppServerModule,
-  }));
-
-  server.set("view engine", "html");
-  server.set("views", distFolder);
+  server.set('view engine', 'html');
+  server.set('views', distFolder);
 
   // Example Express Rest API endpoints
-  // app.get('/api/**', (req, res) => { });
+  // server.get('/api/**', (req, res) => { });
   // Serve static files from /browser
-  server.get("*.*", express.static(distFolder, {
-    maxAge: "1y"
+  server.get('*.*', express.static(distFolder, {
+    maxAge: '1y'
   }));
 
-  // All regular routes use the Universal engine
-  server.get("*", (req, res) => {
-    res.render(indexHtml, { req, res, providers: [
-            { provide: APP_BASE_HREF, useValue: req.baseUrl },
-            { provide: RESPONSE, useValue: res },
-        ]},
-        (error, html) => {
-            if (error) {
-                return (req as any).next(error);
-            }
-            res.send(html);
-            if (!error) {
-                if (res.statusCode === 200) {
-                    // toCache(req.url, html);
-                }
-            }
-        });
+  // All regular routes use the Angular engine
+  server.get('*', (req, res, next) => {
+    const { protocol, originalUrl, baseUrl, headers } = req;
+
+    commonEngine
+      .render({
+        bootstrap: AppServerModule,
+        documentFilePath: indexHtml,
+        url: `${protocol}://${headers.host}${originalUrl}`,
+        publicPath: distFolder,
+        providers: [
+          { provide: APP_BASE_HREF, useValue: baseUrl },
+          { provide: RESPONSE, useValue: res },
+          { provide: REQUEST, useValue: req }
+],
+      })
+      .then((html) => res.send(html))
+      .catch((err) => next(err));
   });
 
   return server;
 }
 
-function run() {
-  const port = process.env.PORT || 4000;
+function run(): void {
+  const port = process.env['PORT'] || 4000;
 
   // Start up the Node server
-  const express_app = app();
-  const server = express_app.listen(port, () => {
+  const server = app();
+  server.listen(port, () => {
     console.log(`Node Express server listening on http://localhost:${port}`);
   });
-  const teardown = function() {
-    // if port is a socket, it is automatically unlinked here
-    server.close();
-    process.exit();
-  };
-  process.on("SIGTERM", teardown);
-  process.on("SIGQUIT", teardown);
-  process.on("SIGINT", teardown);
 }
 
 // Webpack will replace 'require' with '__webpack_require__'
@@ -112,8 +87,8 @@ function run() {
 // The below code is to ensure that the server is run only when not requiring the bundle.
 declare const __non_webpack_require__: NodeRequire;
 const mainModule = __non_webpack_require__.main;
-if (mainModule && mainModule.filename === __filename) {
+const moduleFilename = mainModule && mainModule.filename || '';
+if (moduleFilename === __filename || moduleFilename.includes('iisnode')) {
   run();
 }
 
-export * from "./src/main.server";

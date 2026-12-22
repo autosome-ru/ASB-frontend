@@ -4,7 +4,7 @@ import {
     Component, OnDestroy,
     ViewEncapsulation
 } from '@angular/core';
-import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
+import {MatDialog} from "@angular/material/dialog";
 import {Overlay} from "@angular/cdk/overlay";
 import {NavigationEnd, Router} from "@angular/router";
 import {BehaviorSubject, Subscription} from "rxjs";

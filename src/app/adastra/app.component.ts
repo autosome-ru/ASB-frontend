@@ -18,7 +18,7 @@ import * as fromActions from "src/app/store/action/adastra";
 import {Subscription} from "rxjs";
 import {JoyrideService} from "ngx-joyride";
 import {ToastrService} from "ngx-toastr";
-import {MatLegacyDialog as MatDialog} from "@angular/material/legacy-dialog";
+import {MatDialog} from "@angular/material/dialog";
 import {Overlay} from "@angular/cdk/overlay";
 import {recentRelease} from "../helpers/constants/releases";
 import {ReleaseModel} from "../models/releases.model";

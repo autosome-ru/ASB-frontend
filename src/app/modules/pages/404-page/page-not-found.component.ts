@@ -2,7 +2,7 @@ import {ChangeDetectionStrategy, Component, Inject, OnInit, Optional, ViewEncaps
 import {ActivatedRoute, Router} from "@angular/router";
 import {SeoModel} from "src/app/models/seo.model";
 import {SeoService} from "src/app/services/seo.servise";
-import {RESPONSE} from "@nguniversal/express-engine/tokens";
+import {RESPONSE} from "../../../../express.tokens";
 import {Response} from "express";
 import {ProcessingService} from "../../../services/processing.service";
 import * as fromActions from 'src/app/store/action/ananastra';

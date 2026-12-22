@@ -24,8 +24,8 @@ import {
 import {SnpSearchModel, AggType} from "src/app/models/data.model";
 import {Observable, Subscription} from "rxjs";
 import {ActivatedRoute, Router} from "@angular/router";
-import {MatLegacyChipInputEvent as MatChipInputEvent} from "@angular/material/legacy-chips";
-import {MatLegacyAutocomplete as MatAutocomplete, MatLegacyAutocompleteSelectedEvent as MatAutocompleteSelectedEvent} from "@angular/material/legacy-autocomplete";
+import {MatChipInputEvent} from "@angular/material/chips";
+import {MatAutocomplete as MatAutocomplete, MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {FileSaverService} from "ngx-filesaver";
 import {SearchService} from "src/app/services/search.service";
 import {ToastrService} from "ngx-toastr";

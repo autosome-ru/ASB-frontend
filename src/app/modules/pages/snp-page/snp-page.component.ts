@@ -26,7 +26,7 @@ import {MatSort} from "@angular/material/sort";
 import {compareData} from "../../../helpers/helper/check-functions.helper";
 import {AsbPopoverComponent} from "../../shared/popover-template/popover.component";
 import {getTextByStepNameAdastra} from "../../../helpers/text-helpers/tour.adastra.helper";
-import {MatLegacyTabGroup as MatTabGroup} from "@angular/material/legacy-tabs";
+import {MatTabGroup} from "@angular/material/tabs";
 import {ReleaseModel} from "../../../models/releases.model";
 import {map, tap} from "rxjs/operators";
 
