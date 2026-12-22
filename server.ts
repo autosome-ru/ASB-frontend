@@ -87,11 +87,37 @@ export function app(): express.Express {
 function run(): void {
   const port = process.env['PORT'] || 4000;
 
+  // PORT may be a Unix domain socket path (production binds nginx to
+  // /run/nodejs/<app>.sock). A Unix socket leaves a file on disk: if a previous
+  // process was killed without a clean shutdown, that stale file makes listen()
+  // fail with EADDRINUSE on the next start. Remove it before binding so restarts
+  // are self-healing. TCP ports (numeric) are left untouched.
+  if (typeof port === 'string' && !/^\d+$/.test(port)) {
+    try {
+      fs.unlinkSync(port);
+    } catch {
+      // ENOENT: nothing to clean up. Any other error is surfaced by listen().
+    }
+  }
+
   // Start up the Node server
-  const server = app();
-  server.listen(port, () => {
-    console.log(`Node Express server listening on http://localhost:${port}`);
+  // Capture the http.Server so teardown can close (and unlink) the listening handle.
+  const server = app().listen(port, () => {
+    console.log(`Node Express server listening on ${port}`);
   });
+
+  // Graceful teardown (restored from the pre-@angular/ssr server): closing the
+  // listening handle unlinks a Unix domain socket, so a clean shutdown leaves no
+  // stale file behind. The short fallback avoids hanging on idle reverse-proxy
+  // keep-alive connections; the unlink above is the ultimate safety net.
+  const teardown = () => {
+    server.close(() => process.exit(0));
+    const forceExit = setTimeout(() => process.exit(0), 2000);
+    forceExit.unref();
+  };
+  process.on('SIGTERM', teardown);
+  process.on('SIGINT', teardown);
+  process.on('SIGQUIT', teardown);
 }
 
 // Webpack will replace 'require' with '__webpack_require__'
