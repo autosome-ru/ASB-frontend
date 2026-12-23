@@ -50,3 +50,26 @@ nav.navbar {
         padding: 8px;
     }
 }
+
+/* Material 22 adds an invisible 48x48 `.mat-mdc-button-touch-target` centered
+   on every mat-icon-button. In containers with `overflow: auto` (the navbar
+   brand wrapper, search field wrappers) it pokes out ~4px on each side and
+   triggers phantom horizontal and vertical scrollbars. Keep it within the
+   button bounds. */
+/* Needs higher specificity than Material's runtime-injected component styles. */
+button.mat-mdc-button-base .mat-mdc-button-touch-target,
+.mat-mdc-fab .mat-mdc-button-touch-target {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+}
+
+/* Legacy (Material 13) outline form fields had no horizontal boundary
+   padding, while MDC fields reserve 16px on the left. The chr:pos field
+   (fixed-width 25px + 180px inputs) no longer fits its 250px wrapper and
+   pokes out, triggering a scrollbar in the overflow:auto search-pos box. */
+.mat-mdc-form-field:has(asb-chr-pos-field) .mat-mdc-text-field-wrapper {
+    padding-left: 0;
+}
