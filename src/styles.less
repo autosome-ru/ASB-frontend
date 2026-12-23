@@ -66,10 +66,11 @@ button.mat-mdc-button-base .mat-mdc-button-touch-target,
     transform: none;
 }
 
-/* Legacy (Material 13) outline form fields had no horizontal boundary
-   padding, while MDC fields reserve 16px on the left. The chr:pos field
-   (fixed-width 25px + 180px inputs) no longer fits its 250px wrapper and
-   pokes out, triggering a scrollbar in the overflow:auto search-pos box. */
+/* Legacy (Material 13) outline form fields reserved 12px padding-left via
+   .mat-form-field-flex, while MDC fields reserve 16px. The extra 4px made
+   the chr:pos field (fixed-width 25px + 180px inputs) exceed its 250px
+   wrapper and trigger a scrollbar in the overflow:auto search-pos box.
+   Restore the legacy 12px so the chr label is not flush against the border. */
 .mat-mdc-form-field:has(asb-chr-pos-field) .mat-mdc-text-field-wrapper {
-    padding-left: 0;
+    padding-left: 12px;
 }
